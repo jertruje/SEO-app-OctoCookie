@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — OctoCookie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack">
+    <span>Carregando indicadores…</span>
+  </div>
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <div>
+        <div class="brand-name">Painel</div>
+        <div class="brand-sub">nibinbot55.live</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-tab="lucro">01 · Lucro</button>
+      <button class="nav-item" data-tab="trafego">02 · Tráfego</button>
+      <button class="nav-item" data-tab="seo">03 · SEO</button>
+    </nav>
+    <div class="sidebar-foot">Dados servidos pelo seu backend — nenhuma chave fica no navegador.</div>
+  </aside>
+
+  <main class="content">
+
+    <section id="tab-lucro" class="tab active">
+      <header class="tab-head">
+        <div>
+          <h1>Lucro por cliente</h1>
+          <p class="sub">Pagamentos aprovados no Mercado Pago, líquidos de taxa</p>
+        </div>
+        <select id="rangeSelect">
+          <option value="7">Últimos 7 dias</option>
+          <option value="30" selected>Últimos 30 dias</option>
+          <option value="90">Últimos 90 dias</option>
+        </select>
+      </header>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Receita bruta</div>
+          <div class="stat-value mono" id="statGross">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Taxas Mercado Pago</div>
+          <div class="stat-value mono" id="statFees">—</div>
+        </div>
+        <div class="stat-card accent">
+          <div class="stat-label">Lucro líquido</div>
+          <div class="stat-value mono" id="statNet">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pagamentos aprovados</div>
+          <div class="stat-value mono" id="statCount">—</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">Por cliente</div>
+        <table class="table" id="clientsTable">
+          <thead>
+            <tr><th>Cliente</th><th>Pagamentos</th><th>Bruto</th><th>Taxas</th><th>Líquido</th></tr>
+          </thead>
+          <tbody><tr><td colspan="5" class="empty">Carregando…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-trafego" class="tab">
+      <header class="tab-head">
+        <div>
+          <h1>Tráfego do site</h1>
+          <p class="sub">Vercel Web Analytics — últimos 30 dias</p>
+        </div>
+      </header>
+
+      <div id="trafficNotice" class="notice" style="display:none;"></div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-label">Page views</div><div class="stat-value mono" id="statClicks">—</div></div>
+        <div class="stat-card"><div class="stat-label">Visitantes únicos</div><div class="stat-value mono" id="statImpr">—</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">Páginas mais acessadas</div>
+        <table class="table" id="queriesTable">
+          <thead><tr><th>Rota</th><th>Page views</th><th>Visitantes</th></tr></thead>
+          <tbody><tr><td colspan="3" class="empty">Carregando…</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="panel" style="margin-top:16px;">
+        <div class="panel-head">De onde vem o tráfego</div>
+        <table class="table" id="referrersTable">
+          <thead><tr><th>Origem</th><th>Page views</th></tr></thead>
+          <tbody><tr><td colspan="2" class="empty">Carregando…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-seo" class="tab">
+      <header class="tab-head">
+        <div>
+          <h1>Auditoria SEO on-page</h1>
+          <p class="sub">Verificação técnica da página</p>
+        </div>
+        <div class="url-row">
+          <input id="seoUrlInput" type="text" value="https://nibinbot55.live" />
+          <button id="seoAnalyzeBtn">Analisar</button>
+        </div>
+      </header>
+
+      <div class="score-row">
+        <div class="score-ring" id="scoreRing"><span id="scoreValue">—</span></div>
+        <div class="score-issues" id="seoIssues"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">Detalhes técnicos</div>
+        <div class="kv-grid" id="seoDetails"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
